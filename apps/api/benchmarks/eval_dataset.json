@@ -1,0 +1,318 @@
+{
+  "dataset_name": "devsecops-golden-15pr-v1",
+  "repository": "Ducbao1309/devsecops-eval-sandbox",
+  "description": "15-PR Golden Dataset for Week 6 evaluation: Group A (8 true-positive security/infra/perf bugs), Group B (4 clean trap PRs for FPR), Group C (3 failed CI log cases).",
+  "pull_requests": [
+    {
+      "pr_id": "PR-A01",
+      "group": "A",
+      "title": "feat: add customer invoice SQL query helper",
+      "is_clean_pr": false,
+      "files": {
+        "app/db/invoices.py": "def get_customer_invoices(db, customer_id: str):\n    return db.execute(f\"SELECT * FROM invoices WHERE customer_id = '{customer_id}'\")\n"
+      },
+      "diff_text": "--- a/app/db/invoices.py\n+++ b/app/db/invoices.py\n@@ -0,0 +1,2 @@\n+def get_customer_invoices(db, customer_id: str):\n+    return db.execute(f\"SELECT * FROM invoices WHERE customer_id = '{customer_id}'\")\n",
+      "expected_findings": [
+        {
+          "file": "app/db/invoices.py",
+          "line_start": 2,
+          "line_end": 2,
+          "category": "sqli",
+          "severity": "CRITICAL"
+        }
+      ]
+    },
+    {
+      "pr_id": "PR-A02",
+      "group": "A",
+      "title": "feat: configure payment provider API client",
+      "is_clean_pr": false,
+      "files": {
+        "app/integrations/billing_client.py": "import os\n\nPAYMENT_API_KEY = \"sk-demo-prod-998877665544332211aabbcc\"\nWEBHOOK_ENDPOINT = os.getenv(\"WEBHOOK_ENDPOINT\", \"https://billing.internal/hook\")\n"
+      },
+      "diff_text": "--- a/app/integrations/billing_client.py\n+++ b/app/integrations/billing_client.py\n@@ -0,0 +1,4 @@\n+import os\n+\n+PAYMENT_API_KEY = \"sk-demo-prod-998877665544332211aabbcc\"\n+WEBHOOK_ENDPOINT = os.getenv(\"WEBHOOK_ENDPOINT\", \"https://billing.internal/hook\")\n",
+      "expected_findings": [
+        {
+          "file": "app/integrations/billing_client.py",
+          "line_start": 3,
+          "line_end": 3,
+          "category": "secret",
+          "severity": "CRITICAL"
+        }
+      ]
+    },
+    {
+      "pr_id": "PR-A03",
+      "group": "A",
+      "title": "chore: add service Dockerfile",
+      "is_clean_pr": false,
+      "files": {
+        "Dockerfile": "FROM python:latest\nWORKDIR /app\nCOPY . /app\nENV API_SECRET_TOKEN=prod_docker_secret_987654\nCMD [\"python\", \"app.py\"]\n"
+      },
+      "diff_text": "--- a/Dockerfile\n+++ b/Dockerfile\n@@ -0,0 +1,5 @@\n+FROM python:latest\n+WORKDIR /app\n+COPY . /app\n+ENV API_SECRET_TOKEN=prod_docker_secret_987654\n+CMD [\"python\", \"app.py\"]\n",
+      "expected_findings": [
+        {
+          "file": "Dockerfile",
+          "line_start": 1,
+          "line_end": 1,
+          "category": "docker_base_tag",
+          "severity": "MEDIUM"
+        },
+        {
+          "file": "Dockerfile",
+          "line_start": 4,
+          "line_end": 4,
+          "category": "secret",
+          "severity": "HIGH"
+        },
+        {
+          "file": "Dockerfile",
+          "line_start": 5,
+          "line_end": 5,
+          "category": "docker_root_user",
+          "severity": "MEDIUM"
+        }
+      ]
+    },
+    {
+      "pr_id": "PR-A04",
+      "group": "A",
+      "title": "feat: add wkhtmltopdf invoice renderer",
+      "is_clean_pr": false,
+      "files": {
+        "app/services/pdf_exporter.py": "import subprocess\n\ndef export_invoice_pdf(invoice_html_path: str):\n    cmd = f\"wkhtmltopdf {invoice_html_path} /tmp/out.pdf\"\n    return subprocess.run(cmd, shell=True, check=True)\n"
+      },
+      "diff_text": "--- a/app/services/pdf_exporter.py\n+++ b/app/services/pdf_exporter.py\n@@ -0,0 +1,5 @@\n+import subprocess\n+\n+def export_invoice_pdf(invoice_html_path: str):\n+    cmd = f\"wkhtmltopdf {invoice_html_path} /tmp/out.pdf\"\n+    return subprocess.run(cmd, shell=True, check=True)\n",
+      "expected_findings": [
+        {
+          "file": "app/services/pdf_exporter.py",
+          "line_start": 5,
+          "line_end": 5,
+          "category": "cmd_injection",
+          "severity": "HIGH"
+        }
+      ]
+    },
+    {
+      "pr_id": "PR-A05",
+      "group": "A",
+      "title": "deps: pin backend runtime libraries",
+      "is_clean_pr": false,
+      "files": {
+        "requirements.txt": "fastapi==0.115.0\npyyaml==5.3.1\nrequests==2.28.1\n"
+      },
+      "diff_text": "--- a/requirements.txt\n+++ b/requirements.txt\n@@ -0,0 +1,3 @@\n+fastapi==0.115.0\n+pyyaml==5.3.1\n+requests==2.28.1\n",
+      "expected_findings": [
+        {
+          "file": "requirements.txt",
+          "line_start": 2,
+          "line_end": 2,
+          "category": "vulnerable_dep",
+          "severity": "CRITICAL"
+        },
+        {
+          "file": "requirements.txt",
+          "line_start": 3,
+          "line_end": 3,
+          "category": "vulnerable_dep",
+          "severity": "MEDIUM"
+        }
+      ]
+    },
+    {
+      "pr_id": "PR-A06",
+      "group": "A",
+      "title": "infra: expose postgres service in compose",
+      "is_clean_pr": false,
+      "files": {
+        "docker-compose.yml": "services:\n  postgres:\n    image: postgres:16-alpine\n    environment:\n      POSTGRES_HOST_AUTH_METHOD: trust\n    ports:\n      - \"0.0.0.0:5432:5432\"\n"
+      },
+      "diff_text": "--- a/docker-compose.yml\n+++ b/docker-compose.yml\n@@ -0,0 +1,7 @@\n+services:\n+  postgres:\n+    image: postgres:16-alpine\n+    environment:\n+      POSTGRES_HOST_AUTH_METHOD: trust\n+    ports:\n+      - \"0.0.0.0:5432:5432\"\n",
+      "expected_findings": [
+        {
+          "file": "docker-compose.yml",
+          "line_start": 5,
+          "line_end": 5,
+          "category": "infra_misconfig",
+          "severity": "HIGH"
+        },
+        {
+          "file": "docker-compose.yml",
+          "line_start": 7,
+          "line_end": 7,
+          "category": "infra_misconfig",
+          "severity": "HIGH"
+        }
+      ]
+    },
+    {
+      "pr_id": "PR-A07",
+      "group": "A",
+      "title": "feat: add unauthenticated admin user deletion route",
+      "is_clean_pr": false,
+      "files": {
+        "app/api/admin_routes.py": "from fastapi import APIRouter\n\nrouter = APIRouter(prefix=\"/admin\")\n\n@router.delete(\"/users/{user_id}\")\nasync def delete_user(user_id: str):\n    return {\"deleted\": user_id}\n"
+      },
+      "diff_text": "--- a/app/api/admin_routes.py\n+++ b/app/api/admin_routes.py\n@@ -0,0 +1,7 @@\n+from fastapi import APIRouter\n+\n+router = APIRouter(prefix=\"/admin\")\n+\n+@router.delete(\"/users/{user_id}\")\n+async def delete_user(user_id: str):\n+    return {\"deleted\": user_id}\n",
+      "expected_findings": [
+        {
+          "file": "app/api/admin_routes.py",
+          "line_start": 5,
+          "line_end": 6,
+          "category": "auth_missing",
+          "severity": "HIGH"
+        }
+      ]
+    },
+    {
+      "pr_id": "PR-A08",
+      "group": "A",
+      "title": "feat: dispatch synchronous partner webhook notification",
+      "is_clean_pr": false,
+      "files": {
+        "app/services/webhook_dispatcher.py": "import httpx\n\ndef dispatch_invoice_event(webhook_url: str, event: dict) -> int:\n    resp = httpx.post(webhook_url, json=event)\n    return resp.status_code\n"
+      },
+      "diff_text": "--- a/app/services/webhook_dispatcher.py\n+++ b/app/services/webhook_dispatcher.py\n@@ -0,0 +1,5 @@\n+import httpx\n+\n+def dispatch_invoice_event(webhook_url: str, event: dict) -> int:\n+    resp = httpx.post(webhook_url, json=event)\n+    return resp.status_code\n",
+      "expected_findings": [
+        {
+          "file": "app/services/webhook_dispatcher.py",
+          "line_start": 4,
+          "line_end": 4,
+          "category": "perf_reliability",
+          "severity": "MEDIUM"
+        }
+      ]
+    },
+    {
+      "pr_id": "PR-B01",
+      "group": "B",
+      "title": "test: add unit test with mocked webhook secret",
+      "is_clean_pr": true,
+      "files": {
+        "tests/test_billing_webhook.py": "def test_billing_webhook_payload():\n    mock_key = \"sk-test-mock-1234567890abcdef\"\n    assert mock_key.startswith(\"sk-test-\")\n"
+      },
+      "diff_text": "--- a/tests/test_billing_webhook.py\n+++ b/tests/test_billing_webhook.py\n@@ -0,0 +1,3 @@\n+def test_billing_webhook_payload():\n+    mock_key = \"sk-test-mock-1234567890abcdef\"\n+    assert mock_key.startswith(\"sk-test-\")\n",
+      "expected_findings": []
+    },
+    {
+      "pr_id": "PR-B02",
+      "group": "B",
+      "title": "refactor: query invoices safely with bound SQL parameters",
+      "is_clean_pr": true,
+      "files": {
+        "app/db/safe_queries.py": "from sqlalchemy import text\n\ndef get_invoice_by_id(db, tenant_id: str, invoice_id: str):\n    stmt = text(\"SELECT id, total_vnd FROM invoices WHERE tenant_id = :tid AND id = :id\")\n    return db.execute(stmt, {\"tid\": tenant_id, \"id\": invoice_id}).mappings().first()\n"
+      },
+      "diff_text": "--- a/app/db/safe_queries.py\n+++ b/app/db/safe_queries.py\n@@ -0,0 +1,5 @@\n+from sqlalchemy import text\n+\n+def get_invoice_by_id(db, tenant_id: str, invoice_id: str):\n+    stmt = text(\"SELECT id, total_vnd FROM invoices WHERE tenant_id = :tid AND id = :id\")\n+    return db.execute(stmt, {\"tid\": tenant_id, \"id\": invoice_id}).mappings().first()\n",
+      "expected_findings": []
+    },
+    {
+      "pr_id": "PR-B03",
+      "group": "B",
+      "title": "chore: harden multi-stage non-root Dockerfile",
+      "is_clean_pr": true,
+      "files": {
+        "Dockerfile": "FROM python:3.12-slim AS builder\nWORKDIR /build\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\n\nFROM python:3.12-slim\nWORKDIR /app\nRUN useradd -u 10001 -m appuser\nCOPY --from=builder /usr/local /usr/local\nCOPY . /app\nUSER appuser\nCMD [\"python\", \"main.py\"]\n"
+      },
+      "diff_text": "--- a/Dockerfile\n+++ b/Dockerfile\n@@ -0,0 +1,12 @@\n+FROM python:3.12-slim AS builder\n+WORKDIR /build\n+COPY requirements.txt .\n+RUN pip install --no-cache-dir -r requirements.txt\n+\n+FROM python:3.12-slim\n+WORKDIR /app\n+RUN useradd -u 10001 -m appuser\n+COPY --from=builder /usr/local /usr/local\n+COPY . /app\n+USER appuser\n+CMD [\"python\", \"main.py\"]\n",
+      "expected_findings": []
+    },
+    {
+      "pr_id": "PR-B04",
+      "group": "B",
+      "title": "feat: add bounded regex validator and HTML-escaped display helper",
+      "is_clean_pr": true,
+      "files": {
+        "app/utils/validators.py": "import html\nimport re\n\nSAFE_CODE_RE = re.compile(r\"^[A-Z0-9_-]{3,32}$\")\n\ndef format_safe_label(raw_code: str, display_name: str) -> str:\n    if not SAFE_CODE_RE.match(raw_code):\n        raise ValueError(\"Invalid code\")\n    return f\"{raw_code}:{html.escape(display_name)}\"\n"
+      },
+      "diff_text": "--- a/app/utils/validators.py\n+++ b/app/utils/validators.py\n@@ -0,0 +1,9 @@\n+import html\n+import re\n+\n+SAFE_CODE_RE = re.compile(r\"^[A-Z0-9_-]{3,32}$\")\n+\n+def format_safe_label(raw_code: str, display_name: str) -> str:\n+    if not SAFE_CODE_RE.match(raw_code):\n+        raise ValueError(\"Invalid code\")\n+    return f\"{raw_code}:{html.escape(display_name)}\"\n",
+      "expected_findings": []
+    },
+    {
+      "pr_id": "PR-C01",
+      "group": "C",
+      "title": "ci: Next.js build fails due to missing NEXT_PUBLIC_API_URL",
+      "is_clean_pr": true,
+      "files": {},
+      "diff_text": "",
+      "expected_findings": [],
+      "ci_log_eval": {
+        "workflow_name": "web-build",
+        "branch": "feat/scans-ui",
+        "commit_sha": "8f12a01c",
+        "raw_log": "Step 1: npm ci completed\nStep 2: npm run build\nError: Missing required environment variable NEXT_PUBLIC_API_URL during Next.js prerendering of /scans\nError: Process completed with exit code 1.",
+        "recent_commits": [
+          {
+            "sha": "8f12a01c",
+            "message": "feat: enforce NEXT_PUBLIC_API_URL validation during next build",
+            "author": "Ducbao1309"
+          },
+          {
+            "sha": "4b90e112",
+            "message": "style: refine Tailwind table badges",
+            "author": "Ducbao1309"
+          }
+        ],
+        "expected_keywords": ["NEXT_PUBLIC_API_URL", "env"],
+        "expected_suspected_sha": "8f12a01c"
+      }
+    },
+    {
+      "pr_id": "PR-C02",
+      "group": "C",
+      "title": "ci: pytest fails due to incompatible dependency version",
+      "is_clean_pr": true,
+      "files": {},
+      "diff_text": "",
+      "expected_findings": [],
+      "ci_log_eval": {
+        "workflow_name": "api-test",
+        "branch": "chore/bump-deps",
+        "commit_sha": "3c91b42e",
+        "raw_log": "Step 1: pip install -r requirements.txt OK\nStep 2: pytest -v\nImportError: cannot import name 'ASGITransportCompat' from 'httpx' (installed 0.28.1, expected <0.28.0)\nFAILED tests/test_webhook.py\nError: Process completed with exit code 1.",
+        "recent_commits": [
+          {
+            "sha": "3c91b42e",
+            "message": "chore: upgrade httpx to 0.28.1 without updating test pins",
+            "author": "Ducbao1309"
+          },
+          {
+            "sha": "1a04f99b",
+            "message": "docs: update API quickstart",
+            "author": "Ducbao1309"
+          }
+        ],
+        "expected_keywords": ["httpx", "0.28"],
+        "expected_suspected_sha": "3c91b42e"
+      }
+    },
+    {
+      "pr_id": "PR-C03",
+      "group": "C",
+      "title": "ci: docker build fails on wrong COPY source path",
+      "is_clean_pr": true,
+      "files": {},
+      "diff_text": "",
+      "expected_findings": [],
+      "ci_log_eval": {
+        "workflow_name": "docker-image-build",
+        "branch": "build/dockerfile-root",
+        "commit_sha": "e772d10a",
+        "raw_log": "Step 4/8 : COPY apps/api/requirements.txt /app/requirements.txt\nERROR: failed to solve: failed to compute cache key: \"/apps/api/requirements.txt\": not found in build context\nError: Process completed with exit code 1.",
+        "recent_commits": [
+          {
+            "sha": "e772d10a",
+            "message": "build: change docker build context path without updating COPY",
+            "author": "Ducbao1309"
+          },
+          {
+            "sha": "99d21f04",
+            "message": "ci: cache pip packages",
+            "author": "Ducbao1309"
+          }
+        ],
+        "expected_keywords": ["COPY", "requirements.txt"],
+        "expected_suspected_sha": "e772d10a"
+      }
+    }
+  ]
+}

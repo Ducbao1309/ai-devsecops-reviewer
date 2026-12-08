@@ -1,0 +1,40 @@
+server:
+  http_listen_port: 9080
+  grpc_listen_port: 0
+
+positions:
+  filename: /tmp/positions.yaml
+
+clients:
+  - url: http://loki:3100/loki/api/v1/push
+
+scrape_configs:
+  - job_name: devsecops-docker-logs
+    docker_sd_configs:
+      - host: unix:///var/run/docker.sock
+        refresh_interval: 5s
+    relabel_configs:
+      - source_labels: ["__meta_docker_container_name"]
+        regex: "/?(devsecops-.*)"
+        target_label: "container"
+      - source_labels: ["__meta_docker_container_name"]
+        regex: "/?(devsecops-.*)"
+        action: keep
+    pipeline_stages:
+      - docker: {}
+      - json:
+          expressions:
+            level: level
+            service: service
+            pr_id: pr_id
+            scan_id: scan_id
+            delivery_id: delivery_id
+            repository: repository
+      - labels:
+          level:
+          service:
+      - structured_metadata:
+          pr_id:
+          scan_id:
+          delivery_id:
+          repository:

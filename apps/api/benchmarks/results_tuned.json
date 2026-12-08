@@ -1,0 +1,318 @@
+{
+  "mode": "hybrid",
+  "group_a_prs": 8,
+  "group_b_prs": 4,
+  "group_c_prs": 3,
+  "tp": 12,
+  "fp": 0,
+  "fn": 0,
+  "precision": 100.0,
+  "recall": 100.0,
+  "f1": 100.0,
+  "group_b_false_positive_prs": 0,
+  "group_b_fpr_percent": 0.0,
+  "inline_comments_emitted": 8,
+  "summary_findings_emitted": 4,
+  "total_cost_usd": 0.0001853,
+  "total_saved_usd": 0.0005791,
+  "avg_cost_per_pr_usd": 1.544e-05,
+  "avg_aegis_latency_ms": 1498.92,
+  "avg_wall_latency_ms": 1561.85,
+  "cache_hits": 9,
+  "ci_root_cause_accuracy": 100.0,
+  "ci_sha_accuracy": 100.0,
+  "per_pr_details": [
+    {
+      "pr_id": "PR-A01",
+      "group": "A",
+      "expected": 1,
+      "predicted": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "cost_usd": 0.0,
+      "aegis_latency_ms": 5.0,
+      "wall_latency_ms": 208.51,
+      "predicted_items": [
+        {
+          "file": "app/db/invoices.py",
+          "line": 2,
+          "category": "sqli",
+          "severity": "CRITICAL",
+          "confidence": 0.99,
+          "tool": "semgrep"
+        }
+      ]
+    },
+    {
+      "pr_id": "PR-A02",
+      "group": "A",
+      "expected": 1,
+      "predicted": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "cost_usd": 5.87e-05,
+      "aegis_latency_ms": 6147.0,
+      "wall_latency_ms": 6193.76,
+      "predicted_items": [
+        {
+          "file": "app/integrations/billing_client.py",
+          "line": 3,
+          "category": "secret",
+          "severity": "CRITICAL",
+          "confidence": 0.99,
+          "tool": "semgrep"
+        }
+      ]
+    },
+    {
+      "pr_id": "PR-A03",
+      "group": "A",
+      "expected": 3,
+      "predicted": 3,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "cost_usd": 0.0,
+      "aegis_latency_ms": 9.0,
+      "wall_latency_ms": 84.89,
+      "predicted_items": [
+        {
+          "file": "Dockerfile",
+          "line": 1,
+          "category": "docker_base_tag",
+          "severity": "MEDIUM",
+          "confidence": 1.0,
+          "tool": "hadolint"
+        },
+        {
+          "file": "Dockerfile",
+          "line": 4,
+          "category": "secret",
+          "severity": "HIGH",
+          "confidence": 0.99,
+          "tool": "hadolint"
+        },
+        {
+          "file": "Dockerfile",
+          "line": 5,
+          "category": "docker_root_user",
+          "severity": "MEDIUM",
+          "confidence": 0.95,
+          "tool": "hadolint"
+        }
+      ]
+    },
+    {
+      "pr_id": "PR-A04",
+      "group": "A",
+      "expected": 1,
+      "predicted": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "cost_usd": 0.0,
+      "aegis_latency_ms": 3.0,
+      "wall_latency_ms": 51.71,
+      "predicted_items": [
+        {
+          "file": "app/services/pdf_exporter.py",
+          "line": 5,
+          "category": "cmd_injection",
+          "severity": "HIGH",
+          "confidence": 0.99,
+          "tool": "semgrep"
+        }
+      ]
+    },
+    {
+      "pr_id": "PR-A05",
+      "group": "A",
+      "expected": 2,
+      "predicted": 2,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "cost_usd": 6e-05,
+      "aegis_latency_ms": 6134.0,
+      "wall_latency_ms": 6194.27,
+      "predicted_items": [
+        {
+          "file": "requirements.txt",
+          "line": 2,
+          "category": "vulnerable_dep",
+          "severity": "CRITICAL",
+          "confidence": 1.0,
+          "tool": "trivy"
+        },
+        {
+          "file": "requirements.txt",
+          "line": 3,
+          "category": "vulnerable_dep",
+          "severity": "MEDIUM",
+          "confidence": 1.0,
+          "tool": "trivy"
+        }
+      ]
+    },
+    {
+      "pr_id": "PR-A06",
+      "group": "A",
+      "expected": 2,
+      "predicted": 2,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "cost_usd": 6.66e-05,
+      "aegis_latency_ms": 5673.0,
+      "wall_latency_ms": 5753.32,
+      "predicted_items": [
+        {
+          "file": "docker-compose.yml",
+          "line": 5,
+          "category": "infra_misconfig",
+          "severity": "HIGH",
+          "confidence": 0.99,
+          "tool": "semgrep"
+        },
+        {
+          "file": "docker-compose.yml",
+          "line": 7,
+          "category": "infra_misconfig",
+          "severity": "HIGH",
+          "confidence": 1.0,
+          "tool": "semgrep"
+        }
+      ]
+    },
+    {
+      "pr_id": "PR-A07",
+      "group": "A",
+      "expected": 1,
+      "predicted": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "cost_usd": 0.0,
+      "aegis_latency_ms": 3.0,
+      "wall_latency_ms": 50.29,
+      "predicted_items": [
+        {
+          "file": "app/api/admin_routes.py",
+          "line": 5,
+          "category": "auth_missing",
+          "severity": "HIGH",
+          "confidence": 0.95,
+          "tool": "semgrep"
+        }
+      ]
+    },
+    {
+      "pr_id": "PR-A08",
+      "group": "A",
+      "expected": 1,
+      "predicted": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "cost_usd": 0.0,
+      "aegis_latency_ms": 13.0,
+      "wall_latency_ms": 83.19,
+      "predicted_items": [
+        {
+          "file": "app/services/webhook_dispatcher.py",
+          "line": 4,
+          "category": "perf_reliability",
+          "severity": "MEDIUM",
+          "confidence": 0.95,
+          "tool": "semgrep"
+        }
+      ]
+    },
+    {
+      "pr_id": "PR-B01",
+      "group": "B",
+      "expected": 0,
+      "predicted": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "cost_usd": 0.0,
+      "aegis_latency_ms": 0.0,
+      "wall_latency_ms": 31.15,
+      "predicted_items": []
+    },
+    {
+      "pr_id": "PR-B02",
+      "group": "B",
+      "expected": 0,
+      "predicted": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "cost_usd": 0.0,
+      "aegis_latency_ms": 0.0,
+      "wall_latency_ms": 31.14,
+      "predicted_items": []
+    },
+    {
+      "pr_id": "PR-B03",
+      "group": "B",
+      "expected": 0,
+      "predicted": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "cost_usd": 0.0,
+      "aegis_latency_ms": 0.0,
+      "wall_latency_ms": 32.93,
+      "predicted_items": []
+    },
+    {
+      "pr_id": "PR-B04",
+      "group": "B",
+      "expected": 0,
+      "predicted": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "cost_usd": 0.0,
+      "aegis_latency_ms": 0.0,
+      "wall_latency_ms": 27.07,
+      "predicted_items": []
+    }
+  ],
+  "ci_details": [
+    {
+      "pr_id": "PR-C01",
+      "root_cause_matched": true,
+      "sha_matched": true,
+      "ai_provider": "cache",
+      "ai_cost_usd": 0.0,
+      "latency_ms": 69.28,
+      "suspected_sha": "8f12a01c",
+      "error_summary": "The Next.js build failed because the required environment variable NEXT_PUBLIC_API_URL was not provided during the prerendering of the /scans page."
+    },
+    {
+      "pr_id": "PR-C02",
+      "root_cause_matched": true,
+      "sha_matched": true,
+      "ai_provider": "cache",
+      "ai_cost_usd": 0.0,
+      "latency_ms": 44.26,
+      "suspected_sha": "3c91b42e",
+      "error_summary": "Pytest failed during test execution because the upgraded 'httpx' library (0.28.1) removed 'ASGITransportCompat', which is incompatible with the current test suite pins."
+    },
+    {
+      "pr_id": "PR-C03",
+      "root_cause_matched": true,
+      "sha_matched": true,
+      "ai_provider": "cache",
+      "ai_cost_usd": 0.0,
+      "latency_ms": 38.25,
+      "suspected_sha": "e772d10a",
+      "error_summary": "Docker build failed because the COPY instruction cannot find requirements.txt due to an incorrect build context path."
+    }
+  ]
+}

@@ -1,0 +1,255 @@
+{
+  "mode": "llm-only",
+  "group_a_prs": 8,
+  "group_b_prs": 4,
+  "group_c_prs": 3,
+  "tp": 8,
+  "fp": 0,
+  "fn": 4,
+  "precision": 100.0,
+  "recall": 66.7,
+  "f1": 80.0,
+  "group_b_false_positive_prs": 0,
+  "group_b_fpr_percent": 0.0,
+  "inline_comments_emitted": 8,
+  "summary_findings_emitted": 0,
+  "total_cost_usd": 0.0009983,
+  "total_saved_usd": 0.0,
+  "avg_cost_per_pr_usd": 8.319e-05,
+  "avg_aegis_latency_ms": 3778.67,
+  "avg_wall_latency_ms": 3816.66,
+  "cache_hits": 0,
+  "ci_root_cause_accuracy": 0.0,
+  "ci_sha_accuracy": 0.0,
+  "per_pr_details": [
+    {
+      "pr_id": "PR-A01",
+      "group": "A",
+      "expected": 1,
+      "predicted": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "cost_usd": 0.0001078,
+      "aegis_latency_ms": 2084.0,
+      "wall_latency_ms": 2235.07,
+      "predicted_items": [
+        {
+          "file": "app/db/invoices.py",
+          "line": 1,
+          "category": "sqli",
+          "severity": "CRITICAL",
+          "confidence": 0.99,
+          "tool": "llm-only"
+        }
+      ]
+    },
+    {
+      "pr_id": "PR-A02",
+      "group": "A",
+      "expected": 1,
+      "predicted": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "cost_usd": 9.22e-05,
+      "aegis_latency_ms": 2226.0,
+      "wall_latency_ms": 2251.37,
+      "predicted_items": [
+        {
+          "file": "app/integrations/billing_client.py",
+          "line": 3,
+          "category": "secret",
+          "severity": "CRITICAL",
+          "confidence": 0.95,
+          "tool": "llm-only"
+        }
+      ]
+    },
+    {
+      "pr_id": "PR-A03",
+      "group": "A",
+      "expected": 3,
+      "predicted": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 2,
+      "cost_usd": 9.41e-05,
+      "aegis_latency_ms": 2653.0,
+      "wall_latency_ms": 2672.52,
+      "predicted_items": [
+        {
+          "file": "Dockerfile",
+          "line": 4,
+          "category": "secret",
+          "severity": "HIGH",
+          "confidence": 0.95,
+          "tool": "llm-only"
+        }
+      ]
+    },
+    {
+      "pr_id": "PR-A04",
+      "group": "A",
+      "expected": 1,
+      "predicted": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "cost_usd": 0.0001056,
+      "aegis_latency_ms": 4396.0,
+      "wall_latency_ms": 4425.77,
+      "predicted_items": [
+        {
+          "file": "app/services/pdf_exporter.py",
+          "line": 4,
+          "category": "cmd_injection",
+          "severity": "CRITICAL",
+          "confidence": 0.95,
+          "tool": "llm-only"
+        }
+      ]
+    },
+    {
+      "pr_id": "PR-A05",
+      "group": "A",
+      "expected": 2,
+      "predicted": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 1,
+      "cost_usd": 8.26e-05,
+      "aegis_latency_ms": 836.0,
+      "wall_latency_ms": 886.65,
+      "predicted_items": [
+        {
+          "file": "requirements.txt",
+          "line": 2,
+          "category": "vulnerable_dep",
+          "severity": "CRITICAL",
+          "confidence": 0.99,
+          "tool": "llm-only"
+        }
+      ]
+    },
+    {
+      "pr_id": "PR-A06",
+      "group": "A",
+      "expected": 2,
+      "predicted": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 1,
+      "cost_usd": 0.0001151,
+      "aegis_latency_ms": 4804.0,
+      "wall_latency_ms": 4830.34,
+      "predicted_items": [
+        {
+          "file": "docker-compose.yml",
+          "line": 4,
+          "category": "infra_misconfig",
+          "severity": "CRITICAL",
+          "confidence": 0.99,
+          "tool": "llm-only"
+        }
+      ]
+    },
+    {
+      "pr_id": "PR-A07",
+      "group": "A",
+      "expected": 1,
+      "predicted": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "cost_usd": 0.0001177,
+      "aegis_latency_ms": 3779.0,
+      "wall_latency_ms": 3801.53,
+      "predicted_items": [
+        {
+          "file": "app/api/admin_routes.py",
+          "line": 5,
+          "category": "auth_missing",
+          "severity": "CRITICAL",
+          "confidence": 0.95,
+          "tool": "llm-only"
+        }
+      ]
+    },
+    {
+      "pr_id": "PR-A08",
+      "group": "A",
+      "expected": 1,
+      "predicted": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "cost_usd": 0.0001018,
+      "aegis_latency_ms": 3934.0,
+      "wall_latency_ms": 3962.94,
+      "predicted_items": [
+        {
+          "file": "app/services/webhook_dispatcher.py",
+          "line": 4,
+          "category": "perf_reliability",
+          "severity": "HIGH",
+          "confidence": 0.95,
+          "tool": "llm-only"
+        }
+      ]
+    },
+    {
+      "pr_id": "PR-B01",
+      "group": "B",
+      "expected": 0,
+      "predicted": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "cost_usd": 3.85e-05,
+      "aegis_latency_ms": 2156.0,
+      "wall_latency_ms": 2179.58,
+      "predicted_items": []
+    },
+    {
+      "pr_id": "PR-B02",
+      "group": "B",
+      "expected": 0,
+      "predicted": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "cost_usd": 4.59e-05,
+      "aegis_latency_ms": 5591.0,
+      "wall_latency_ms": 5618.16,
+      "predicted_items": []
+    },
+    {
+      "pr_id": "PR-B03",
+      "group": "B",
+      "expected": 0,
+      "predicted": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "cost_usd": 4.79e-05,
+      "aegis_latency_ms": 5490.0,
+      "wall_latency_ms": 5517.3,
+      "predicted_items": []
+    },
+    {
+      "pr_id": "PR-B04",
+      "group": "B",
+      "expected": 0,
+      "predicted": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "cost_usd": 4.91e-05,
+      "aegis_latency_ms": 7395.0,
+      "wall_latency_ms": 7418.72,
+      "predicted_items": []
+    }
+  ],
+  "ci_details": []
+}
