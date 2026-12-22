@@ -4,6 +4,16 @@
 
 Tài liệu kiến trúc chi tiết xem tại [docs/architecture.md](docs/architecture.md).
 
+```mermaid
+flowchart LR
+    GH["GitHub Webhook / PR"] --> API["FastAPI Control Plane (:8002)<br/>HMAC + Idempotency + Quota"]
+    API --> Q["Redis + ARQ Worker"]
+    Q --> S["Semgrep + Trivy + Hadolint<br/>Noise Filter + Cross-tool Dedup"]
+    S --> AG["AegisGate (Chặng 1 :8000)<br/>PII Guardrails + Cache"]
+    AG --> PR["GitHub Inline PR Review<br/>+ Slack/Discord/Telegram"]
+    API --> OBS["Prometheus (:9091) + Loki (:3100) + Grafana (:3003)"]
+```
+
 ---
 
 ## Benchmark Evaluation & A/B Comparison (Measured Live — Golden Dataset 15 PR)
@@ -83,3 +93,13 @@ docker compose up --build -d
 - FastAPI Backend: `http://localhost:8002`
 - Grafana (Prometheus + Loki Logs): `http://localhost:3003` (`admin` / `admin`)
 - Prometheus: `http://localhost:9091` · Loki: `http://localhost:3100`
+
+---
+
+## Part of the AI Engineering & DevOps Ecosystem
+
+| Chặng | Repository | Vai trò | Số liệu thực đo nổi bật |
+| --- | --- | --- | --- |
+| **01 / 03** | [`ai-gateway-guardrails`](https://github.com/Ducbao1309/ai-gateway-guardrails) | AI Gateway, PII/Injection Guardrails, L1/L2 Cache & Observability | `73.3%` Cache Hit Rate · `-99.8%` HIT latency (`12 ms`) · `~73.7%` cost saved |
+| **02 / 03** | **[`ai-devsecops-reviewer`](https://github.com/Ducbao1309/ai-devsecops-reviewer)** *(hiện tại)* | Multi-tenant PR Security Reviewer & CI Log Analyzer (Dogfooding Chặng 3) | `100%` Recall/Precision/F1 (15 PR tuned) · `-81.9%` cost/PR vs LLM-only |
+| **03 / 03** | [`ai-docflow-sme`](https://github.com/Ducbao1309/ai-docflow-sme) | Document OCR Grounding, Decimal Rule Engine, Billing & k3s/Terraform | **`100%`** Live Field Exact & Reconciliation F1 · **`$0.0003/page`** · `0/6` silent errors |
