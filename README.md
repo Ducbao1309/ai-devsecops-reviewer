@@ -99,4 +99,4 @@ docker compose up --build -d
 | --- | --- | --- | --- |
 | **01 / 03** | [`ai-gateway-guardrails`](https://github.com/Ducbao1309/ai-gateway-guardrails) | Cổng kiểm soát AI, che PII, chặn Injection, cache & Grafana | **`73.3%`** Cache Hit Rate · **`-99.8%`** HIT latency (`12 ms`) · **`~73.7%`** cost saved |
 | **02 / 03** | **[`ai-devsecops-reviewer`](https://github.com/Ducbao1309/ai-devsecops-reviewer)** *(hiện tại)* | Bot tự động quét bảo mật PR & phân tích CI log lỗi | **`100%`** Recall/Precision/F1 (15 PR tuned) · **`-81.9%`** cost/PR vs LLM-only |
-| **03 / 03** | [`ai-docflow-sme`](https://github.com/Ducbao1309/ai-docflow-sme) | Đọc & đối soát hóa đơn/PO có khung highlight `bbox`, Billing & k3s | **`100%`** Live Field Exact & Reconciliation F1 · **`$0.0003/page`** · `0/6` silent errors |
+| **03 / 03** | [`ai-docflow-sme`](https://github.com/Ducbao1309/ai-docflow-sme) · [Live Demo](https://ai-docflow-sme.vercel.app) | Đọc & đối soát hóa đơn/PO có khung highlight `bbox`, Billing & k3s | **`100%`** Live Field Exact & Reconciliation F1 · **`$0.0003/page`** · `0/6` silent errors |
