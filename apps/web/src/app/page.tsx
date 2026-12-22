@@ -71,7 +71,7 @@ export default function OverviewPage() {
     {
       label: "AegisGate AI Spend",
       value: `$${totalAiCost.toFixed(6)}`,
-      sub: "Routed via Chặng 1 Gateway",
+      sub: "Routed via AegisGate Proxy",
     },
   ];
 
@@ -96,7 +96,7 @@ export default function OverviewPage() {
 
       {error && (
         <div className="rounded-lg border border-amber-500/40 bg-amber-500/10 p-4 text-sm text-amber-200">
-          {error}. Ensure Chặng 2 FastAPI is running on port 8002.
+          {error}. Ensure the AegisDevSecOps API service is running.
         </div>
       )}
 
@@ -235,7 +235,7 @@ export default function OverviewPage() {
                 <th className="px-4 py-3">Repository / PR</th>
                 <th className="px-4 py-3">Score</th>
                 <th className="px-4 py-3">Findings</th>
-                <th className="px-4 py-3">AI Review (Chặng 1)</th>
+                <th className="px-4 py-3">AI Review (AegisGate)</th>
                 <th className="px-4 py-3">Duration</th>
               </tr>
             </thead>
