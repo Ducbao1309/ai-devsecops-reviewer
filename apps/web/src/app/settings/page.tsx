@@ -94,9 +94,7 @@ export default function SettingsPage() {
       const res = await apiFetch<{
         deliveries: Array<{ channel: string; status: string }>;
       }>(`/api/v1/repositories/${selectedId}/alerts/test`, { method: "POST" });
-      const summary = res.deliveries
-        .map((d) => `${d.channel}:${d.status}`)
-        .join(", ");
+      const summary = res.deliveries.map((d) => `${d.channel}:${d.status}`).join(", ");
       setStatusMsg(`Test alert executed -> ${summary}`);
       await loadAll();
     } catch (err) {
@@ -109,41 +107,41 @@ export default function SettingsPage() {
   return (
     <div className="space-y-6 max-w-5xl">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">Scanner Rules &amp; Alert Channels</h1>
+        <div className="inline-flex items-center gap-1.5 rounded-full border border-indigo-400/25 bg-indigo-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-indigo-300 mb-2">
+          <BellRing className="h-3 w-3" /> Policy &amp; Routing
+        </div>
+        <h1 className="text-3xl font-bold tracking-tight text-white">Scanner Rules &amp; Alert Channels</h1>
         <p className="text-sm text-slate-400 mt-1">
           Configure static analyzers per repository and dispatch Slack, Discord, or Telegram alerts.
         </p>
       </div>
 
       {error && (
-        <div className="rounded-lg border border-rose-500/40 bg-rose-500/10 p-3 text-xs text-rose-200">
+        <div className="rounded-xl border border-rose-500/40 bg-rose-500/10 p-3.5 text-xs text-rose-200">
           {error}
         </div>
       )}
       {statusMsg && (
-        <div className="rounded-lg border border-emerald-500/40 bg-emerald-500/10 p-3 text-xs text-emerald-200">
+        <div className="rounded-xl border border-emerald-500/35 bg-emerald-500/10 p-3.5 text-xs text-emerald-200">
           {statusMsg}
         </div>
       )}
 
       {repos.length === 0 ? (
-        <div className="rounded-xl border border-slate-800 bg-slate-900/40 p-8 text-sm text-slate-400">
+        <div className="soc-card rounded-2xl p-8 text-sm text-slate-400">
           Run at least one PR scan first to register a repository for rule &amp; alert configuration.
         </div>
       ) : (
-        <form
-          onSubmit={handleSave}
-          className="rounded-xl border border-slate-800 bg-slate-900/60 p-6 space-y-5"
-        >
+        <form onSubmit={handleSave} className="soc-card rounded-2xl p-6 space-y-5">
           <div>
-            <label className="block text-xs text-slate-400 mb-1.5">Target Repository</label>
+            <label className="block text-xs font-medium text-slate-400 mb-1.5">Target Repository</label>
             <select
               value={selectedId}
               onChange={(e) => {
                 const found = repos.find((r) => r.id === e.target.value);
                 if (found) selectRepo(found);
               }}
-              className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm font-mono"
+              className="w-full rounded-xl border border-indigo-300/15 bg-black/40 px-3.5 py-2.5 text-sm font-mono text-slate-100 focus:border-cyan-400 focus:outline-none"
             >
               {repos.map((r) => (
                 <option key={r.id} value={r.id}>
@@ -155,39 +153,39 @@ export default function SettingsPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             <div>
-              <label className="block text-xs text-slate-400 mb-2">Enabled Scanners</label>
-              <div className="space-y-1.5 text-sm">
+              <label className="block text-xs font-medium text-slate-400 mb-2">Enabled Scanners</label>
+              <div className="space-y-2 text-sm">
                 {ALL_SCANNERS.map((s) => (
-                  <label key={s} className="flex items-center gap-2 text-slate-200">
+                  <label key={s} className="flex items-center gap-2 text-slate-200 cursor-pointer">
                     <input
                       type="checkbox"
                       checked={scanners.includes(s)}
                       onChange={() => toggleItem(scanners, s, setScanners)}
                     />
-                    {s}
+                    <span className="font-mono text-xs">{s}</span>
                   </label>
                 ))}
               </div>
             </div>
 
             <div>
-              <label className="block text-xs text-slate-400 mb-2">Alert on Severities</label>
-              <div className="space-y-1.5 text-sm">
+              <label className="block text-xs font-medium text-slate-400 mb-2">Alert on Severities</label>
+              <div className="space-y-2 text-sm">
                 {ALL_SEVERITIES.map((sev) => (
-                  <label key={sev} className="flex items-center gap-2 text-slate-200">
+                  <label key={sev} className="flex items-center gap-2 text-slate-200 cursor-pointer">
                     <input
                       type="checkbox"
                       checked={severities.includes(sev)}
                       onChange={() => toggleItem(severities, sev, setSeverities)}
                     />
-                    {sev}
+                    <span className="font-mono text-xs">{sev}</span>
                   </label>
                 ))}
               </div>
             </div>
 
             <div>
-              <label className="block text-xs text-slate-400 mb-2">
+              <label className="block text-xs font-medium text-slate-400 mb-2">
                 Alert if Score Below ({minScore}/100)
               </label>
               <input
@@ -196,14 +194,14 @@ export default function SettingsPage() {
                 max={100}
                 value={minScore}
                 onChange={(e) => setMinScore(Number(e.target.value))}
-                className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm"
+                className="w-full rounded-xl border border-indigo-300/15 bg-black/40 px-3.5 py-2 text-sm text-slate-100 tabular-nums focus:border-cyan-400 focus:outline-none"
               />
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t border-slate-800">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4 border-t border-white/[0.06]">
             <div>
-              <label className="block text-xs text-slate-400 mb-1">
+              <label className="block text-xs font-medium text-slate-400 mb-1.5">
                 Slack Webhook URL{" "}
                 {activeRepo?.slack_configured && (
                   <span className="text-emerald-400">
@@ -215,12 +213,12 @@ export default function SettingsPage() {
                 value={slackUrl}
                 onChange={(e) => setSlackUrl(e.target.value)}
                 placeholder="https://hooks.slack.com/services/..."
-                className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-xs font-mono"
+                className="w-full rounded-xl border border-indigo-300/15 bg-black/40 px-3.5 py-2 text-xs font-mono text-slate-100 focus:border-cyan-400 focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="block text-xs text-slate-400 mb-1">
+              <label className="block text-xs font-medium text-slate-400 mb-1.5">
                 Discord Webhook URL{" "}
                 {activeRepo?.discord_configured && (
                   <span className="text-emerald-400">
@@ -232,12 +230,12 @@ export default function SettingsPage() {
                 value={discordUrl}
                 onChange={(e) => setDiscordUrl(e.target.value)}
                 placeholder="https://discord.com/api/webhooks/..."
-                className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-xs font-mono"
+                className="w-full rounded-xl border border-indigo-300/15 bg-black/40 px-3.5 py-2 text-xs font-mono text-slate-100 focus:border-cyan-400 focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="block text-xs text-slate-400 mb-1">
+              <label className="block text-xs font-medium text-slate-400 mb-1.5">
                 Telegram Bot Token{" "}
                 {activeRepo?.telegram_configured && (
                   <span className="text-emerald-400">(Configured)</span>
@@ -247,17 +245,17 @@ export default function SettingsPage() {
                 value={telegramToken}
                 onChange={(e) => setTelegramToken(e.target.value)}
                 placeholder="123456789:ABC..."
-                className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-xs font-mono"
+                className="w-full rounded-xl border border-indigo-300/15 bg-black/40 px-3.5 py-2 text-xs font-mono text-slate-100 focus:border-cyan-400 focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="block text-xs text-slate-400 mb-1">Telegram Chat ID</label>
+              <label className="block text-xs font-medium text-slate-400 mb-1.5">Telegram Chat ID</label>
               <input
                 value={telegramChatId}
                 onChange={(e) => setTelegramChatId(e.target.value)}
                 placeholder="-1001234567890"
-                className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-xs font-mono"
+                className="w-full rounded-xl border border-indigo-300/15 bg-black/40 px-3.5 py-2 text-xs font-mono text-slate-100 focus:border-cyan-400 focus:outline-none"
               />
             </div>
           </div>
@@ -265,7 +263,7 @@ export default function SettingsPage() {
           <div className="flex flex-wrap gap-3">
             <button
               type="submit"
-              className="inline-flex items-center gap-2 rounded-lg bg-cyan-600 px-4 py-2 text-sm font-medium text-white hover:bg-cyan-500"
+              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-500 to-cyan-500 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-indigo-500/20 hover:brightness-110 transition"
             >
               <Save className="h-4 w-4" />
               Save Policy &amp; Webhooks
@@ -273,7 +271,7 @@ export default function SettingsPage() {
             <button
               type="button"
               onClick={handleTestAlert}
-              className="inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-800 px-4 py-2 text-sm font-medium text-slate-200 hover:bg-slate-700"
+              className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.05] px-4 py-2.5 text-sm font-medium text-slate-200 hover:bg-white/[0.1] transition"
             >
               <Send className="h-4 w-4" />
               Send Test Alert
@@ -282,8 +280,8 @@ export default function SettingsPage() {
         </form>
       )}
 
-      <div className="rounded-xl border border-slate-800 bg-slate-900/50 p-5 space-y-3">
-        <div className="flex items-center gap-2 text-sm font-semibold">
+      <div className="soc-card rounded-2xl p-6 space-y-3">
+        <div className="flex items-center gap-2 text-sm font-semibold text-white">
           <BellRing className="h-4 w-4 text-cyan-400" />
           Alert Delivery History
         </div>
@@ -294,20 +292,20 @@ export default function SettingsPage() {
             {logs.map((l) => (
               <div
                 key={l.id}
-                className="rounded-lg border border-slate-800 bg-slate-950/60 p-3 text-xs space-y-1"
+                className="rounded-xl border border-white/[0.06] bg-black/30 p-3.5 text-xs space-y-1"
               >
                 <div className="flex justify-between">
-                  <span className="font-mono text-slate-300">
+                  <span className="font-mono text-slate-200">
                     {l.repository} · {l.channel}
                   </span>
                   <span
-                    className={
+                    className={`font-semibold ${
                       l.status === "sent"
                         ? "text-emerald-400"
                         : l.status === "dry_run"
-                        ? "text-amber-300"
-                        : "text-rose-400"
-                    }
+                          ? "text-amber-300"
+                          : "text-rose-400"
+                    }`}
                   >
                     {l.status}
                   </span>
